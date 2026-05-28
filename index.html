@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Becky Kleveland — Pilates</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --clay:#C4855A;--clay-light:#EDD9C8;--clay-pale:#FAF5EF;
+    --moss:#5C6B3A;--moss-light:#9BAE6E;--moss-pale:#EEF2E6;
+    --bark:#3B2E1E;--bark-mid:#7A5C3E;--sand:#F0E6D3;
+    --cream:#FDFAF5;--warm-white:#FBF7F0;
+    --ff-serif:'Cormorant Garamond',Georgia,serif;
+    --ff-sans:'Jost',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:var(--ff-sans);background:var(--cream);color:var(--bark);line-height:1.6;font-weight:300}
+  nav{position:sticky;top:0;z-index:100;background:rgba(253,250,245,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(196,133,90,0.15);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .nav-logo{font-family:var(--ff-serif);font-size:1.5rem;font-weight:600;color:var(--bark);letter-spacing:0.03em}
+  .nav-logo span{color:var(--clay);font-style:italic}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--bark-mid);transition:color 0.2s}
+  .nav-links a:hover{color:var(--clay)}
+  .nav-cta{background:var(--clay);color:white;border:none;padding:0.55rem 1.4rem;border-radius:2px;font-family:var(--ff-sans);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s}
+  .nav-cta:hover{background:var(--bark-mid)}
+  .hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;background:var(--warm-white);overflow:hidden;}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem 5rem 5rem;}
+  .hero-eyebrow{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--clay);margin-bottom:1.5rem;}
+  .hero-title{font-family:var(--ff-serif);font-size:clamp(2.8rem,4vw,4.2rem);font-weight:300;line-height:1.12;color:var(--bark);margin-bottom:1.5rem;}
+  .hero-title em{color:var(--clay);font-style:italic}
+  .hero-desc{font-size:0.95rem;color:var(--bark-mid);max-width:380px;line-height:1.8;margin-bottom:2.5rem;font-weight:300;}
+  .hero-actions{display:flex;gap:1rem;align-items:center}
+  .btn-primary{background:var(--clay);color:white;border:none;padding:0.85rem 2rem;border-radius:2px;font-family:var(--ff-sans);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+  .btn-primary:hover{background:var(--bark-mid);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--bark);border:1px solid rgba(59,46,30,0.3);padding:0.85rem 2rem;border-radius:2px;font-family:var(--ff-sans);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+  .btn-ghost:hover{border-color:var(--clay);color:var(--clay)}
+  .hero-image{background:var(--clay-light);position:relative;overflow:hidden;display:flex;align-items:flex-end;}
+  .hero-image-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--clay-light) 0%,var(--sand) 50%,var(--moss-pale) 100%);}
+  .hero-decoration{position:absolute;top:2rem;right:2rem;font-family:var(--ff-serif);font-size:5rem;font-weight:300;color:rgba(196,133,90,0.15);line-height:1;font-style:italic;pointer-events:none;user-select:none;}
+  .hero-stat-bar{position:relative;z-index:2;width:100%;background:rgba(253,250,245,0.85);backdrop-filter:blur(4px);display:flex;justify-content:space-around;padding:1.5rem;border-top:1px solid rgba(196,133,90,0.2);}
+  .hero-stat{text-align:center}
+  .hero-stat-num{font-family:var(--ff-serif);font-size:2rem;font-weight:600;color:var(--clay);display:block}
+  .hero-stat-label{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bark-mid)}
+  section{padding:5rem 5rem}
+  .section-eyebrow{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--clay);margin-bottom:0.75rem}
+  .section-title{font-family:var(--ff-serif);font-size:clamp(2rem,3vw,2.8rem);font-weight:300;color:var(--bark);line-height:1.2;margin-bottom:1.5rem}
+  .section-title em{color:var(--clay);font-style:italic}
+  .classes{background:var(--warm-white)}
+  .classes-header{max-width:520px;margin-bottom:3.5rem}
+  .classes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .class-card{background:var(--cream);border:1px solid rgba(196,133,90,0.2);border-radius:4px;padding:2rem 1.75rem;transition:all 0.25s;cursor:pointer;position:relative;overflow:hidden;}
+  .class-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--clay);transform:scaleY(0);transition:transform 0.25s;transform-origin:bottom;}
+  .class-card:hover{border-color:var(--clay);transform:translateY(-3px);box-shadow:0 8px 24px rgba(196,133,90,0.12)}
+  .class-card:hover::before{transform:scaleY(1)}
+  .class-card.private-card{border-color:rgba(196,133,90,0.4);background:var(--clay-pale)}
+  .class-icon{font-size:1.4rem;margin-bottom:1rem}
+  .class-name{font-family:var(--ff-serif);font-size:1.35rem;font-weight:600;color:var(--bark);margin-bottom:0.5rem}
+  .class-desc{font-size:0.85rem;color:var(--bark-mid);line-height:1.7;margin-bottom:1.25rem}
+  .class-meta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  .class-tag{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;background:var(--clay-pale);color:var(--clay);padding:0.3rem 0.75rem;border-radius:2px}
+  .book-btn{font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;background:var(--clay);color:white;border:none;padding:0.4rem 1rem;border-radius:2px;cursor:pointer;text-decoration:none;transition:background 0.2s;display:inline-block}
+  .book-btn:hover{background:var(--bark)}
+  .booking{background:var(--clay-pale)}
+  .booking-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+  .booking-info .section-title{margin-bottom:1rem}
+  .booking-info p{font-size:0.9rem;color:var(--bark-mid);line-height:1.8;margin-bottom:2rem}
+  .booking-points{list-style:none;display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2.5rem}
+  .booking-points li{display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--bark-mid)}
+  .booking-points li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--clay);flex-shrink:0}
+  .booking-form{background:var(--cream);border-radius:4px;padding:2.5rem;border:1px solid rgba(196,133,90,0.2)}
+  .booking-form h3{font-family:var(--ff-serif);font-size:1.5rem;font-weight:600;color:var(--bark);margin-bottom:2rem}
+  .form-group{margin-bottom:1.25rem}
+  .form-group label{display:block;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--bark-mid);margin-bottom:0.5rem}
+  .form-group input,.form-group select{width:100%;padding:0.75rem 1rem;background:var(--warm-white);border:1px solid rgba(196,133,90,0.25);border-radius:2px;font-family:var(--ff-sans);font-size:0.9rem;color:var(--bark);outline:none;transition:border-color 0.2s;-webkit-appearance:none;appearance:none}
+  .form-group input:focus,.form-group select:focus{border-color:var(--clay)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .class-selector{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.5rem}
+  .class-opt{padding:0.75rem;border:1px solid rgba(196,133,90,0.25);border-radius:2px;font-size:0.8rem;cursor:pointer;text-align:center;transition:all 0.2s;background:var(--warm-white);color:var(--bark-mid)}
+  .class-opt:hover,.class-opt.active{background:var(--clay);color:white;border-color:var(--clay)}
+  .form-submit{width:100%;margin-top:1.5rem;padding:1rem;background:var(--bark);color:white;border:none;border-radius:2px;font-family:var(--ff-sans);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background 0.2s}
+  .form-submit:hover{background:var(--clay)}
+  .private-booking-box{background:var(--cream);border-radius:4px;padding:2.5rem;border:2px solid rgba(196,133,90,0.35);text-align:center}
+  .private-booking-box h3{font-family:var(--ff-serif);font-size:1.5rem;font-weight:600;color:var(--bark);margin-bottom:0.75rem}
+  .private-booking-box p{font-size:0.88rem;color:var(--bark-mid);line-height:1.8;margin-bottom:2rem}
+  .calendly-big-btn{display:inline-block;background:var(--clay);color:white;text-decoration:none;padding:1rem 2.5rem;border-radius:2px;font-family:var(--ff-sans);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.2s}
+  .calendly-big-btn:hover{background:var(--bark);transform:translateY(-1px)}
+  .about{background:var(--moss-pale);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+  .about-image{background:var(--moss-light);position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;}
+  .about-image-inner{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,var(--moss-pale),var(--clay-light));display:flex;align-items:center;justify-content:center;font-family:var(--ff-serif);font-size:5rem;font-weight:300;color:var(--bark-mid);font-style:italic}
+  .about-text{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+  .about-text .section-title{margin-bottom:1.25rem}
+  .about-text p{font-size:0.9rem;color:var(--bark-mid);line-height:1.9;margin-bottom:1.25rem}
+  .credentials{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem}
+  .credential{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;background:rgba(92,107,58,0.12);color:var(--moss);padding:0.4rem 0.9rem;border-radius:2px}
+  .testimonials{background:var(--cream)}
+  .testimonials-header{text-align:center;margin-bottom:3.5rem}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .testimonial{background:var(--warm-white);border:1px solid rgba(196,133,90,0.15);border-radius:4px;padding:2rem;}
+  .testimonial-quote{font-family:var(--ff-serif);font-size:1.1rem;font-style:italic;color:var(--bark);line-height:1.7;margin-bottom:1.5rem;}
+  .testimonial-author{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--clay)}
+  .stars{color:var(--clay);letter-spacing:2px;font-size:0.85rem;margin-bottom:0.75rem}
+  footer{background:var(--bark);color:rgba(253,250,245,0.7);padding:3rem 5rem;display:flex;justify-content:space-between;align-items:center;}
+  .footer-logo{font-family:var(--ff-serif);font-size:1.3rem;font-weight:600;color:var(--sand);letter-spacing:0.03em}
+  .footer-logo span{color:var(--clay-light);font-style:italic}
+  .footer-links{display:flex;gap:2rem;list-style:none}
+  .footer-links a{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(253,250,245,0.5);text-decoration:none;transition:color 0.2s}
+  .footer-links a:hover{color:var(--clay-light)}
+  .footer-copy{font-size:0.75rem;color:rgba(253,250,245,0.35)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Becky <span>Kleveland</span></div>
+  <ul class="nav-links">
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#booking">Schedule</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a class</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Pilates · Movement · Wellbeing</p>
+    <h1 class="hero-title">Move with <em>intention,</em> live with ease</h1>
+    <p class="hero-desc">A boutique Pilates studio rooted in breath, alignment, and the quiet power of returning to your body.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book your first class</button>
+      <button class="btn-ghost" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">Explore classes</button>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-bg"></div>
+    <div class="hero-decoration">move</div>
+    <div class="hero-stat-bar">
+      <div class="hero-stat"><span class="hero-stat-num">8+</span><span class="hero-stat-label">Years teaching</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">200+</span><span class="hero-stat-label">Happy students</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">Class types</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="classes" id="classes">
+  <div class="classes-header">
+    <p class="section-eyebrow">What we offer</p>
+    <h2 class="section-title">Find the class that <em>calls to you</em></h2>
+  </div>
+  <div class="classes-grid">
+    <div class="class-card">
+      <div class="class-icon">🌿</div>
+      <h3 class="class-name">Foundation Flow</h3>
+      <p class="class-desc">Perfect for beginners. Build core awareness, learn the fundamentals, and move at a nourishing pace.</p>
+      <div class="class-meta"><span class="class-tag">Beginner</span><span class="class-tag">55 min</span></div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🪨</div>
+      <h3 class="class-name">Reformer Deep</h3>
+      <p class="class-desc">Machine-based Pilates for full-body strength and mobility. Small groups for personalised attention.</p>
+      <div class="class-meta"><span class="class-tag">Intermediate</span><span class="class-tag">60 min</span></div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">✨</div>
+      <h3 class="class-name">Advanced Mat</h3>
+      <p class="class-desc">Challenge your control and precision. Dynamic sequences with an emphasis on breathwork and flow.</p>
+      <div class="class-meta"><span class="class-tag">Advanced</span><span class="class-tag">60 min</span></div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🌙</div>
+      <h3 class="class-name">Evening Restore</h3>
+      <p class="class-desc">Gentle evening practice to wind down, release tension, and invite deep rest. Open to all levels.</p>
+      <div class="class-meta"><span class="class-tag">All levels</span><span class="class-tag">45 min</span></div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🤰</div>
+      <h3 class="class-name">Prenatal Pilates</h3>
+      <p class="class-desc">Safe, supported movement for every trimester. Focus on posture, pelvic floor, and the breath.</p>
+      <div class="class-meta"><span class="class-tag">Prenatal</span><span class="class-tag">50 min</span></div>
+    </div>
+    <div class="class-card private-card">
+      <div class="class-icon">👤</div>
+      <h3 class="class-name">1:1 Private</h3>
+      <p class="class-desc">Fully tailored to you with Becky. Ideal for rehabilitation, specific goals, or anyone wanting dedicated guidance.</p>
+      <div class="class-meta">
+        <span class="class-tag">Private</span>
+        <span class="class-tag">60 min</span>
+        <a href="https://calendly.com/rebeccaposter/30min" target="_blank" class="book-btn">Book now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-info">
+      <p class="section-eyebrow">Reserve your spot</p>
+      <h2 class="section-title">Book a <em>class</em></h2>
+      <p>Classes are kept intentionally small so every student receives care and attention. Book ahead to secure your place.</p>
+      <ul class="booking-points">
+        <li>Max 8 students per group class</li>
+        <li>Free cancellation up to 24 hours before</li>
+        <li>First class introductory offer available</li>
+        <li>All equipment provided in studio</li>
+      </ul>
+      <p style="font-size:0.85rem;color:var(--bark-mid)">For <strong style="color:var(--clay)">1:1 Private sessions</strong>, use the Calendly button to book directly with Becky at a time that suits you.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+      <div class="booking-form">
+        <h3>Group class enquiry</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input type="text" placeholder="Emma"></div>
+          <div class="form-group"><label>Last name</label><input type="text" placeholder="Clarke"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group">
+          <label>Select a class</label>
+          <div class="class-selector">
+            <div class="class-opt active" onclick="selectClass(this)">Foundation Flow</div>
+            <div class="class-opt" onclick="selectClass(this)">Reformer Deep</div>
+            <div class="class-opt" onclick="selectClass(this)">Advanced Mat</div>
+            <div class="class-opt" onclick="selectClass(this)">Evening Restore</div>
+            <div class="class-opt" onclick="selectClass(this)">Prenatal Pilates</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Preferred date</label><input type="date"></div>
+          <div class="form-group">
+            <label>Preferred time</label>
+            <select>
+              <option>Morning (7–10am)</option>
+              <option>Midday (11am–1pm)</option>
+              <option>Afternoon (2–5pm)</option>
+              <option>Evening (6–8pm)</option>
+            </select>
+          </div>
+        </div>
+        <button class="form-submit">Send enquiry →</button>
+      </div>
+      <div class="private-booking-box">
+        <h3>Book a 1:1 Private</h3>
+        <p>Ready to work directly with Becky? Choose your time and confirm your session instantly via Calendly — no back-and-forth needed.</p>
+        <a href="https://calendly.com/rebeccaposter/30min" target="_blank" class="calendly-big-btn">Book a private session →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="about" id="about">
+  <div class="about-image">
+    <div class="about-image-inner">B</div>
+  </div>
+  <div class="about-text">
+    <p class="section-eyebrow">Your instructor</p>
+    <h2 class="section-title">Hello, I'm <em>Becky</em></h2>
+    <p>I discovered Pilates after years of chasing high-intensity movement — and found something more lasting: a practice that strengthens from the inside out, and leaves you feeling more yourself, not less.</p>
+    <p>For over eight years I've guided students of all ages and backgrounds — from athletes to those recovering from injury — back into connection with their bodies.</p>
+    <p>My approach is warm, precise, and deeply personal. I believe every body deserves to be understood.</p>
+    <div class="credentials">
+      <span class="credential">STOTT Pilates Certified</span>
+      <span class="credential">Pre & Post Natal</span>
+      <span class="credential">Reformer Trained</span>
+      <span class="credential">Anatomy Trained</span>
+    </div>
+  </div>
+</div>
+
+<section class="testimonials">
+  <div class="testimonials-header">
+    <p class="section-eyebrow">Kind words</p>
+    <h2 class="section-title">What students <em>say</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-quote">"Becky has completely changed how I relate to my body. I came for the exercise and stayed for the calm she brings to every session."</p>
+      <p class="testimonial-author">— Natalie R.</p>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-quote">"The reformer class is unlike anything I've done before. Challenging but never overwhelming. I leave taller every time."</p>
+      <p class="testimonial-author">— James W.</p>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-quote">"I joined during my second trimester and felt so safe and seen. The prenatal class was a true gift to myself during pregnancy."</p>
+      <p class="testimonial-author">— Priya K.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Becky <span>Kleveland</span></div>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Policies</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Becky Kleveland</p>
+</footer>
+
+<script>
+function selectClass(el){
+  document.querySelectorAll('.class-opt').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
